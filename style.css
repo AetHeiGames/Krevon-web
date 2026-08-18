@@ -1,0 +1,886 @@
+/* =========================================
+   KREVON BATTLE ROYALE
+   AETHEI GAMES
+========================================= */
+
+
+/* ---------- BASE ---------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    color: white;
+
+    background: #111;
+
+    overflow-x: hidden;
+}
+
+
+/* ---------- FONDO GENERAL ---------- */
+
+body::before {
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.25),
+            rgba(0, 0, 0, 0.55)
+        ),
+        url("fondo.jpg");
+
+    background-size: cover;
+
+    background-position: center;
+
+    background-repeat: no-repeat;
+
+    z-index: -2;
+}
+
+
+/* Oscurecimiento suave */
+
+body::after {
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.05),
+            rgba(0, 0, 0, 0.30)
+        );
+
+    z-index: -1;
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   PORTADA
+========================================= */
+
+.hero {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    position: relative;
+
+    text-align: center;
+
+    padding:
+        100px 20px
+        140px;
+}
+
+
+.hero-content {
+
+    width: 100%;
+
+    max-width: 850px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+}
+
+
+/* ---------- AETHEI ---------- */
+
+.studio {
+
+    font-size: 15px;
+
+    font-weight: 900;
+
+    letter-spacing: 8px;
+
+    color: #e00000;
+
+    margin-bottom: 25px;
+
+    text-shadow:
+        2px 2px 5px rgba(0,0,0,0.9);
+}
+
+
+/* ---------- KREVON ---------- */
+
+h1 {
+
+    font-family:
+        Impact,
+        "Arial Black",
+        Arial,
+        sans-serif;
+
+    font-size:
+        clamp(70px, 18vw, 145px);
+
+    font-weight: 900;
+
+    letter-spacing: 13px;
+
+    line-height: 0.9;
+
+    color: white;
+
+    margin-bottom: 38px;
+
+    text-shadow:
+        5px 5px 0 #111,
+        10px 10px 0 rgba(0,0,0,0.45);
+}
+
+
+/* ---------- FRASE ---------- */
+
+.subtitle {
+
+    font-size:
+        clamp(18px, 4vw, 25px);
+
+    font-weight: 500;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 50px;
+
+    color: white;
+
+    text-shadow:
+        2px 2px 5px rgba(0,0,0,0.9);
+}
+
+
+/* =========================================
+   BOTONES
+========================================= */
+
+.buttons {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 18px;
+
+    width: 100%;
+}
+
+
+/* Botón registro */
+
+.register-btn {
+
+    width: min(380px, 90vw);
+
+    height: 64px;
+
+    background: #d90000;
+
+    border:
+        1px solid
+        #ff3030;
+
+    color: white;
+
+    font-family:
+        "Arial Black",
+        Arial,
+        sans-serif;
+
+    font-size: 18px;
+
+    font-weight: 900;
+
+    letter-spacing: 3px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 0 #850000,
+        0 12px 25px rgba(0,0,0,0.35);
+
+    transition:
+        transform .15s ease,
+        filter .15s ease;
+}
+
+
+/* Discord */
+
+.discord-btn {
+
+    width: min(380px, 90vw);
+
+    height: 64px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-decoration: none;
+
+    background: #5865F2;
+
+    color: white;
+
+    font-family:
+        "Arial Black",
+        Arial,
+        sans-serif;
+
+    font-size: 18px;
+
+    font-weight: 900;
+
+    letter-spacing: 3px;
+
+    box-shadow:
+        0 5px 0 #3d46a5,
+        0 12px 25px rgba(0,0,0,0.35);
+
+    transition:
+        transform .15s ease,
+        filter .15s ease;
+}
+
+
+/* Hover */
+
+.register-btn:hover,
+.discord-btn:hover {
+
+    filter: brightness(1.12);
+
+    transform: translateY(-2px);
+}
+
+
+/* Presionar */
+
+.register-btn:active,
+.discord-btn:active {
+
+    transform: translateY(4px);
+
+    box-shadow:
+        0 2px 0 rgba(0,0,0,0.6);
+}
+
+
+/* =========================================
+   CAJA DE REGISTRO
+========================================= */
+
+.register-box {
+
+    width: min(380px, 90vw);
+
+    margin-top: 22px;
+
+    padding: 28px;
+
+    background:
+        rgba(12,12,12,0.82);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.18);
+
+    border-top:
+        3px solid
+        #d90000;
+
+    opacity: 0;
+
+    max-height: 0;
+
+    overflow: hidden;
+
+    transform: translateY(-10px);
+
+    pointer-events: none;
+
+    transition:
+        opacity .3s ease,
+        max-height .4s ease,
+        transform .3s ease;
+}
+
+
+/* Cuando aparece */
+
+.register-box.show {
+
+    opacity: 1;
+
+    max-height: 300px;
+
+    transform: translateY(0);
+
+    pointer-events: auto;
+}
+
+
+.register-box h3 {
+
+    font-family:
+        "Arial Black",
+        Arial,
+        sans-serif;
+
+    font-size: 21px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 10px;
+}
+
+
+.register-box p {
+
+    color: #cfcfcf;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    margin-bottom: 20px;
+}
+
+
+/* Input */
+
+.register-box input {
+
+    width: 100%;
+
+    height: 54px;
+
+    padding:
+        0 16px;
+
+    background:
+        rgba(255,255,255,0.95);
+
+    color: #111;
+
+    border: none;
+
+    outline: none;
+
+    font-size: 16px;
+
+    margin-bottom: 12px;
+}
+
+
+/* Botón continuar */
+
+.send-btn {
+
+    width: 100%;
+
+    height: 52px;
+
+    border: none;
+
+    background: #d90000;
+
+    color: white;
+
+    font-family:
+        "Arial Black",
+        Arial,
+        sans-serif;
+
+    font-weight: 900;
+
+    letter-spacing: 2px;
+
+    cursor: pointer;
+}
+
+
+/* =========================================
+   INDICADOR
+========================================= */
+
+.scroll-indicator {
+
+    position: absolute;
+
+    bottom: 35px;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    font-size: 28px;
+
+    opacity: .75;
+
+    animation:
+        arrowMove 1.5s infinite;
+}
+
+
+@keyframes arrowMove {
+
+    0% {
+        transform:
+            translate(-50%, 0);
+    }
+
+    50% {
+        transform:
+            translate(-50%, 8px);
+    }
+
+    100% {
+        transform:
+            translate(-50%, 0);
+    }
+
+}
+
+
+/* =========================================
+   SECCIONES
+========================================= */
+
+.about,
+.faq,
+.contact {
+
+    width: 100%;
+
+    padding:
+        150px 20px;
+
+    background:
+        rgba(0,0,0,0.12);
+}
+
+
+.section-content {
+
+    width: min(900px, 92vw);
+
+    margin: auto;
+}
+
+
+/* Etiqueta */
+
+.section-label {
+
+    color: #e00000;
+
+    font-size: 14px;
+
+    font-weight: 900;
+
+    letter-spacing: 5px;
+
+    margin-bottom: 18px;
+}
+
+
+/* Títulos */
+
+.about h2,
+.faq h2,
+.contact h2 {
+
+    font-family:
+        "Arial Black",
+        Arial,
+        sans-serif;
+
+    font-size:
+        clamp(32px, 7vw, 52px);
+
+    line-height: 1;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 40px;
+
+    text-shadow:
+        3px 3px 5px rgba(0,0,0,0.8);
+}
+
+
+/* Texto */
+
+.about p {
+
+    font-size: 18px;
+
+    line-height: 1.9;
+
+    color: #eeeeee;
+
+    margin-bottom: 28px;
+
+    text-shadow:
+        1px 2px 4px rgba(0,0,0,0.9);
+}
+
+
+/* =========================================
+   FAQ
+========================================= */
+
+.faq {
+
+    padding-top: 120px;
+
+    padding-bottom: 160px;
+}
+
+
+details {
+
+    margin-bottom: 14px;
+
+    background:
+        rgba(0,0,0,0.58);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.16);
+
+    transition:
+        background .2s ease;
+}
+
+
+details[open] {
+
+    background:
+        rgba(0,0,0,0.72);
+
+    border-left:
+        4px solid #d90000;
+}
+
+
+summary {
+
+    padding: 25px;
+
+    cursor: pointer;
+
+    list-style: none;
+
+    font-family:
+        "Arial Black",
+        Arial,
+        sans-serif;
+
+    font-size: 17px;
+
+    font-weight: 900;
+
+    letter-spacing: .5px;
+}
+
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+
+summary::after {
+
+    content: "+";
+
+    float: right;
+
+    color: #e00000;
+
+    font-size: 25px;
+}
+
+
+details[open] summary::after {
+    content: "−";
+}
+
+
+details p {
+
+    padding:
+        0 25px 25px;
+
+    color: #d3d3d3;
+
+    line-height: 1.8;
+
+    font-size: 16px;
+}
+
+
+/* =========================================
+   CONTACTO
+========================================= */
+
+.contact {
+
+    text-align: center;
+
+    padding:
+        130px 20px;
+}
+
+
+.contact h2 {
+
+    margin-bottom: 20px;
+}
+
+
+.contact p {
+
+    font-size: 17px;
+
+    color: #ddd;
+
+    margin-bottom: 15px;
+}
+
+
+.contact a {
+
+    color: #ff3030;
+
+    font-weight: 900;
+
+    text-decoration: none;
+
+    font-size: 18px;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+
+    padding:
+        35px 20px;
+
+    text-align: center;
+
+    background:
+        rgba(0,0,0,0.45);
+
+    color: #aaa;
+
+    font-size: 13px;
+
+    line-height: 2;
+
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   MÓVIL
+========================================= */
+
+@media (max-width: 600px) {
+
+    .hero {
+
+        min-height: 100svh;
+
+        padding:
+            80px 15px
+            120px;
+    }
+
+
+    .studio {
+
+        font-size: 11px;
+
+        letter-spacing: 5px;
+
+        margin-bottom: 22px;
+    }
+
+
+    h1 {
+
+        font-size: 68px;
+
+        letter-spacing: 7px;
+
+        margin-bottom: 30px;
+
+        text-shadow:
+            3px 3px 0 #111,
+            7px 7px 0 rgba(0,0,0,0.45);
+    }
+
+
+    .subtitle {
+
+        font-size: 17px;
+
+        margin-bottom: 42px;
+    }
+
+
+    .about,
+    .faq,
+    .contact {
+
+        padding:
+            110px 20px;
+    }
+
+
+    .about p {
+
+        font-size: 16px;
+
+        line-height: 1.8;
+    }
+
+
+    summary {
+
+        padding: 21px;
+
+        font-size: 15px;
+    }
+
+
+    details p {
+
+        padding:
+            0 21px 22px;
+
+        font-size: 15px;
+    }
+
+}
+/* =========================================
+   REGISTRO - ESTADOS
+========================================= */
+
+.success-message {
+    display: none;
+    text-align: center;
+}
+
+.success-message.show {
+    display: block;
+}
+
+.success-icon {
+    width: 55px;
+    height: 55px;
+
+    margin: 0 auto 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #d90000;
+
+    color: white;
+
+    font-size: 30px;
+    font-weight: 900;
+}
+
+.success-message h3 {
+    margin-bottom: 10px;
+}
+
+.success-message p {
+    color: #d0d0d0;
+    line-height: 1.6;
+}
+
+.error-message {
+    display: none;
+
+    margin-top: 15px;
+
+    color: #ff5555;
+
+    font-size: 14px;
+
+    text-align: center;
+}
+
+.error-message.show {
+    display: block;
+}
+
+.send-btn:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+.discord-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.discord-btn img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
